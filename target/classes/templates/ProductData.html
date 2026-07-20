@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8">
+		<title>Product Data</title>
+	</head>
+	<body>
+	<h2>Dashboard</h2>
+
+<h3>Total Products:
+    <span th:text="${totalProducts}"></span>
+</h3>
+	<a th:href="@{/product/sortCostAsc}">
+    Sort Cost Asc
+</a>
+
+|
+
+<a th:href="@{/product/sortCostDesc}">
+    Sort Cost Desc
+</a>
+		<h2>Product Data</h2>
+		<table border="1">
+			<tr>
+			<th>ID</th>
+			<th>CODE</th>
+			<th>COST</th>
+			<th>VENDOR</th>
+			<th>NOTE</th>
+			<th>GST</th>
+			<th>DISCOUNT</th>
+			<th>OPERATIONS</th>
+			</tr>
+		
+			<tr th:each="p : ${list}">
+				<td th:text="${p.prodId}"></td>
+				<td th:text="${p.prodCode}"></td>
+				<td th:text="${p.prodCost}"></td>
+				<td th:text="${p.prodVen}"></td>
+				<td th:text="${p.prodNote}"></td>
+				<td th:text="${p.prodGst}"></td>
+				<td th:text="${p.prodDisc}"></td>
+				<td>
+				<a th:href="@{/product/delete(id=${p.prodId})}"
+   onclick="return confirm('Are you sure to delete this product?')">
+   DELETE
+</a>
+				|
+				<a th:href="@{/product/edit(id=${p.prodId})}">EDIT</a>
+				</td>
+			</tr>
+		</table><br>
+		<div>
+    <a th:if="${currentPage > 0}"
+       th:href="@{/product/all(page=${currentPage-1})}">
+        Previous
+    </a>
+
+    <span th:text="' Page ' + (${currentPage}+1) + ' of ' + ${totalPages}">
+    </span>
+
+    <a th:if="${currentPage+1 < totalPages}"
+       th:href="@{/product/all(page=${currentPage+1})}">
+        Next
+    </a>
+</div>
+		<b th:text="${message}"></b>
+		<form th:action="@{/product/search}" method="get">
+    <input type="number" name="id" placeholder="Enter Product ID">
+    <input type="submit" value="Search">
+</form>
+	</body>
+</html>
